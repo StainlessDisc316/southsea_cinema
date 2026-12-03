@@ -14,7 +14,7 @@ class SettingsScreen extends StatefulWidget {
 }
 
 class _SettingsScreenState extends State<SettingsScreen> {
-  late TextEditingController nameController;
+  late TextEditingController patronNumberController;
   late TextEditingController addressController;
   late TextEditingController emailController;
   bool receiveNewsEmail = false;
@@ -23,33 +23,33 @@ class _SettingsScreenState extends State<SettingsScreen> {
   @override
   void initState() {
     super.initState();
-    nameController = TextEditingController();
+    patronNumberController = TextEditingController();
     addressController = TextEditingController();
     emailController = TextEditingController();
   }
 
   @override
   void dispose() {
-    nameController.dispose();
+    patronNumberController.dispose();
     addressController.dispose();
     emailController.dispose();
     super.dispose();
   }
   
   void saveSettings() {
-    final String name = nameController.text.trim();
+    final String patronNumber = patronNumberController.text.trim();
     final String address = addressController.text.trim();
     final String email = emailController.text.trim();
 
     final UserSettings settings = UserSettings(
-      name: name,
+      patronNumber: patronNumber,
       address: address,
       email: email,
       receiveNewsEmail: receiveNewsEmail,
     );
 
     setState(() {
-      confirmationMessage = 'Settings saved for ${settings.name}';
+      confirmationMessage = 'Settings saved for ${settings.patronNumber}';
     });
   }
 
@@ -66,19 +66,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text(
-                  'Customer Profile',
+                  'My Settings',
                   style: TextStyle(
                     fontSize: 22,
                     fontWeight: FontWeight.bold
-                  ),
-                ),
-                const SizedBox(height: 16),
-                TextField(
-                  controller: nameController,
-                  decoration: const InputDecoration(
-                    border: OutlineInputBorder(),
-                    labelText: 'Full name',
-                    hintText: 'Enter your name',
                   ),
                 ),
                 const SizedBox(height: 16),
@@ -101,6 +92,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   hintText: 'Enter your email',
               ),
             ),
+                const SizedBox(height: 16),
+                TextField(
+                  controller: patronNumberController,
+                  decoration: const InputDecoration(
+                    border: OutlineInputBorder(),
+                    labelText: 'Patron number',
+                    hintText: 'Enter your patron number',
+                  ),
+                ),
                 const SizedBox(height: 16),
                 Row(
                   children: [

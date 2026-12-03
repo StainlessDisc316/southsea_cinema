@@ -24,4 +24,41 @@ class Movie {
   });
 
   String get formattedPrice => '£${adultPrice.toStringAsFixed(2)}';
+
+  factory Movie.fromJson(Map<String, dynamic> json) {
+    final double adultPrice = (json['adultPrice'] as num).toDouble();
+
+    return Movie(
+      id: json['id'] as String,
+      title: json['title'] as String,
+      yearReleased: json['yearReleased'] as String,
+      rating: json['rating'] as String,
+      room: json['room'] as String,
+      screeningDate: json['screeningDate'] as String,
+      screeningTime: json['screeningTime'] as String,
+      synopsis: json['synopsis'] as String,
+      adultPrice: adultPrice,
+      imagePath: json['imagePath'] as String,
+    );
+  }
+ 
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'title': title,
+      'yearReleased': yearReleased,
+      'rating': rating,
+      'room': room,
+      'screeningDate': screeningDate,
+      'screeningTime': screeningTime,
+      'synopsis': synopsis,
+      'adultPrice': adultPrice,
+      'imagePath': imagePath,
+    };
+  }
+
 }
+
+
+
+

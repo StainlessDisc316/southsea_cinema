@@ -16,7 +16,8 @@ class Booking {
   factory Booking.fromMap(Map<String, Object?> map) {
     final num bookingNumber = map['bookingNumber'] as num;
     final String summary = map['summary'] as String;
-    final double total = total.toDouble();
+    final num totalNumber = map['total'] as num;
+    final double total = totalNumber.toDouble();
     final String date = map['date'] as String;
 
     return Booking(
@@ -30,7 +31,7 @@ class Booking {
 
   Map<String, Object?> toMap() {
     final Map<String, Object?> data = <String, Object?>{
-      'booking_number': bookingNumber,
+      'bookingNumber': bookingNumber,
       'summary': summary,
       'total': total,
       'date': date,

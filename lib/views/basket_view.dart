@@ -38,10 +38,9 @@ class _BasketViewState extends State<BasketView> {
             width: 100,
             child: Text('${item.ticketQuantity} Tickets',
                 style: const TextStyle(
-                  color: cinemaBrand,
-                  fontSize: 14,
-                  fontWeight: FontWeight.bold)
-                  ),
+                    color: cinemaBrand,
+                    fontSize: 14,
+                    fontWeight: FontWeight.bold)),
           ),
           Expanded(
             child: Column(
@@ -65,9 +64,11 @@ class _BasketViewState extends State<BasketView> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
-                Text(
-                  '£${item.lineTotal.toStringAsFixed(2)}',
-                  style: const TextStyle(color: cinemaFontWhite),
+                Expanded(
+                  child: Text(
+                    '£${item.lineTotal.toStringAsFixed(2)}',
+                    style: const TextStyle(color: cinemaFontWhite),
+                  ),
                 ),
                 const SizedBox(width: 8),
                 SizedBox(
@@ -194,32 +195,30 @@ class _BasketViewState extends State<BasketView> {
     );
     children.add(const SizedBox(height: 24));
 
-    children.add(
-      Row(
-        children: [
-          Expanded(
-            child: CinemaButton(
-              label: 'UPDATE ORDER',
-              onPressed: () {
-                Navigator.pushNamed(context, '/');
-              },
-            ),
+    children.add(Row(
+      children: [
+        Expanded(
+          child: CinemaButton(
+            label: 'UPDATE ORDER',
+            onPressed: () {
+              Navigator.pushNamed(context, '/');
+            },
           ),
-          const SizedBox(width:110),
-          Expanded(
-            child: CinemaButton(
-              label: 'BUY TICKETS',
-              onPressed: () {
-                setState(() {
-                  basket.clear();
-                  _confirmationMessage = 'Thanks, your tickets are confirmed';
-                });
-              },
-            ),
+        ),
+        const SizedBox(width: 110),
+        Expanded(
+          child: CinemaButton(
+            label: 'BUY TICKETS',
+            onPressed: () {
+              setState(() {
+                basket.clear();
+                _confirmationMessage = 'Thanks, your tickets are confirmed';
+              });
+            },
           ),
-        ],
-      )
-    );
+        ),
+      ],
+    ));
 
     if (_confirmationMessage.isNotEmpty) {
       children.add(const SizedBox(height: 12));

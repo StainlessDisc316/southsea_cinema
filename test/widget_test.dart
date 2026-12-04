@@ -6,7 +6,7 @@ void main() {
     testWidgets('HomeView widgets display target content',
         (WidgetTester tester) async {
       await tester.pumpWidget(const SouthseaCinemaApp());
-
+      await tester.pumpAndSettle();
       expect(find.text('Southsea Cinema & Arts Centre'), findsOneWidget);
       expect(find.text('THE MATRIX'), findsOneWidget);
       expect(find.text('THE DARK KNIGHT RISES'), findsOneWidget);
@@ -28,6 +28,6 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('THE DARK KNIGHT RISES (2012) (12A)'), findsOneWidget);
-    expect(find.text('1 ticket(s) added to order!'), findsOneWidget);
+    expect(find.text('Added 1 ticket(s) to basket'), findsOneWidget);
   });
 }

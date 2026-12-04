@@ -72,7 +72,7 @@ class SouthseaCinemaApp extends StatelessWidget {
       routes: {
         '/': (context) => const HomeView(),
         '/basket': (context) => const BasketView(),
-        '/settings': (context) => const SettingsScreen(),
+        '/settings': (context) => const SettingsView(),
       },
     );
   }

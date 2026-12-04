@@ -39,9 +39,9 @@ class _HomeViewState extends State<HomeView> {
         _loading = false;
       });
     } catch (error) {
-            if (!mounted) {
-        return;
-      }
+        if (!mounted) {
+          return;
+        }
       setState(() {
         _errorMessage = 'Could not load the movie listings: $error';
         _loading = false;

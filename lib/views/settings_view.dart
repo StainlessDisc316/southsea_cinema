@@ -3,17 +3,24 @@ import 'package:southsea_cinema/constants.dart';
 import 'package:southsea_cinema/models/user_settings.dart';
 import 'package:southsea_cinema/widgets/cinema_button.dart';
 import 'package:southsea_cinema/widgets/nav_drawer.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
-class SettingsScreen extends StatefulWidget {
-  const SettingsScreen({super.key});
+const String prefNumber = 'patron_number';
+const String prefAddress = 'user_address';
+const String prefEmail = 'user_email';
+const String prefNewsEmail = 'news_email';
+
+class SettingsView extends StatefulWidget {
+  const SettingsView({super.key});
+  
 
   @override
-  State<SettingsScreen> createState() {
-    return _SettingsScreenState();
+  State<SettingsView> createState() {
+    return _SettingsViewState();
   }
 }
 
-class _SettingsScreenState extends State<SettingsScreen> {
+class _SettingsViewState extends State<SettingsView> {
   late TextEditingController patronNumberController;
   late TextEditingController addressController;
   late TextEditingController emailController;
@@ -26,6 +33,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     patronNumberController = TextEditingController();
     addressController = TextEditingController();
     emailController = TextEditingController();
+    _loadSettings();
   }
 
   @override
@@ -36,10 +44,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
     super.dispose();
   }
   
-  void saveSettings() {
+  Future<void>  _saveSettings() async {
     final String patronNumber = patronNumberController.text.trim();
     final String address = addressController.text.trim();
     final String email = emailController.text.trim();
+
+    final SharedPreferencesAsync prefs = SharedPreferencesAsync();
+    await prefs.setString(prefNumber, patronNumber);
+    await prefs.setString(prefAddress, address);
+    await prefs.setString(prefEmail, email);
+    await prefs.setBool(prefNewsEmail, receiveNewsEmail);
 
     final UserSettings settings = UserSettings(
       patronNumber: patronNumber,
@@ -48,12 +62,53 @@ class _SettingsScreenState extends State<SettingsScreen> {
       receiveNewsEmail: receiveNewsEmail,
     );
 
+    if (!mounted) {
+        return;
+      }
+
     setState(() {
       confirmationMessage = 'Settings saved for ${settings.patronNumber}';
     });
   }
 
-  @override
+  Future<void> _loadSettings() async {
+    final SharedPreferencesAsync prefs = SharedPreferencesAsync();
+    final String? savedNumber = await prefs.getString(prefNumber);
+    final String? savedAddress = await prefs.getString(prefAddress);
+    final String? savedEmail = await prefs.getString(prefEmail);
+    final bool? savedNewsEmail = await prefs.getBool(prefNewsEmail);
+
+    String number = '';
+    if (savedNumber != null) {
+      number = savedNumber;
+    }
+
+    String address = '';
+    if (savedAddress != null) {
+      address = savedAddress;
+    }
+
+    String email = '';
+    if (savedEmail != null) {
+      email = savedEmail;
+    }
+
+    bool newsEmail = false;
+    if (savedNewsEmail != null) {
+      newsEmail = savedNewsEmail;
+    }
+       if (!mounted) {
+      return;
+    }
+    setState(() {
+      patronNumberController.text = number;
+      addressController.text = address;
+      emailController.text = email;
+      receiveNewsEmail = newsEmail;
+    });
+  }
+
+ @override
   Widget build(BuildContext context) {
     return Scaffold(
         appBar: AppBar(
@@ -122,7 +177,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   width: double.infinity,
                   child: CinemaButton(
                     label: 'Save Settings',
-                    onPressed: saveSettings,
+                    onPressed: _saveSettings,
                   ),
                 ),
                 if (confirmationMessage.isNotEmpty) ...[
@@ -137,4 +192,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
         )
     );
   }
+
+
 }

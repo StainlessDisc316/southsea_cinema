@@ -9,7 +9,9 @@ class HomeView extends StatefulWidget {
   const HomeView({super.key});
 
   @override
-  State<HomeView> createState() => _HomeViewState();
+  State<HomeView> createState() {
+     return _HomeViewState(); 
+  }
 }
 
 class _HomeViewState extends State<HomeView> {
@@ -27,9 +29,11 @@ class _HomeViewState extends State<HomeView> {
       final MovieRepository repository = MovieRepository();
       final List<Movie> movies =
           await repository.loadMoviesFromAsset();
+      
       if (!mounted) {
         return;
       }
+      
       setState(() {
         _movies = movies;
         _loading = false;
@@ -39,7 +43,7 @@ class _HomeViewState extends State<HomeView> {
         return;
       }
       setState(() {
-        _errorMessage = 'Could not load the menu: $error';
+        _errorMessage = 'Could not load the movie listings: $error';
         _loading = false;
       });
     }
@@ -47,17 +51,23 @@ class _HomeViewState extends State<HomeView> {
 
   @override
   Widget build(BuildContext context) {
-    final MovieRepository repository = MovieRepository();
-    final List<Movie> movies = repository.getMovies();
+    final Widget body;
+    if (_loading) {
+      body = const Center(child: CircularProgressIndicator());
+    } else if (_errorMessage.isNotEmpty) {
+      body = Center(child: Text(_errorMessage));
+    } else {
+      body = ListView.builder(
+        itemCount: _movies.length,
+        itemBuilder: (context, int index) {
+          return MovieCard(movie: _movies[index]);
+        },
+      );
+    }
     return Scaffold(
       appBar: AppBar(title: const Text(appTitle)),
       drawer: const NavDrawer(),
-      body: ListView.builder(
-        itemCount: movies.length,
-        itemBuilder: (context, index) {
-          return MovieCard(movie: movies[index]);
-        },
-      ),
+      body: body
     );
   }
 }

@@ -21,7 +21,9 @@ void main() {
   testWidgets('Booking button navigates to the correct movie details page',
       (WidgetTester tester) async {
     await tester.pumpWidget(const SouthseaCinemaApp());
+    await tester.pumpAndSettle();
 
+    await tester.tap(find.text('BOOK NOW').first);
     await tester.tap(find.text('BOOK NOW').first);
     await tester.pumpAndSettle();
     await tester.tap(find.text('0').last);
